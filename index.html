@@ -129,7 +129,29 @@
             font-style: italic;
             opacity: 0.8;
         }
-    </style>
+    
+        /* --- AVISO DE AFILIACIÓN --- */
+        .affiliate-note { width: 94%; max-width: 400px; font-size: 0.7rem; color: #aaa; background: rgba(0,243,255,0.06); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; text-align: center; line-height: 1.5; }
+        .affiliate-note a { color: var(--neon-blue); }
+        .no-money-note { font-size: 0.65rem; color: #888; margin: 10px 0 4px; }
+        .footer-legal { margin-top: 10px; font-size: 0.7rem; }
+        .footer-legal a { color: #888; text-decoration: none; margin: 0 4px; }
+        .footer-legal a:hover { color: var(--neon-blue); text-decoration: underline; }
+
+        /* --- GRÁFICOS DESACTIVADOS (sin consentimiento) --- */
+        .tv-disabled { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 100%; min-height: 80px; padding: 10px; font-size: 0.7rem; color: #999; text-align: center; line-height: 1.5; }
+        .tv-disabled button { background: transparent; color: var(--neon-blue); border: 1px solid var(--neon-blue); border-radius: 6px; padding: 5px 12px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
+
+        /* --- BANNER DE COOKIES --- */
+        #cookie-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000; background: #111; border-top: 1px solid #333; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); display: none; flex-direction: column; gap: 10px; box-shadow: 0 -4px 20px rgba(0,0,0,0.6); }
+        .cookie-text { font-size: 0.8rem; color: #ddd; line-height: 1.5; max-width: 800px; margin: 0 auto; text-align: center; }
+        .cookie-text a { color: var(--neon-blue); }
+        .cookie-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .cookie-btn { flex: 1 1 120px; max-width: 200px; padding: 10px 16px; font-size: 0.85rem; font-weight: 700; border-radius: 8px; cursor: pointer; text-align: center; text-decoration: none; border: 1px solid transparent; }
+        .cookie-btn.accept { background: var(--neon-green); color: #000; }
+        .cookie-btn.reject { background: transparent; color: #fff; border-color: #fff; }
+        .cookie-btn.prefs { background: transparent; color: var(--neon-blue); border-color: var(--neon-blue); }
+</style>
 </head>
 <body>
 
@@ -162,17 +184,13 @@
         <div class="rate-box">
             <div class="tradingview-widget-container">
                 <div class="tradingview-widget-container__widget"></div>
-                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-                { "symbol": "FX_IDC:USDHNL", "width": "100%", "height": "100%", "locale": "es", "dateRange": "1D", "colorTheme": "dark", "isTransparent": true, "autosize": true, "largeChartUrl": "" }
-                </script>
+                <div class="tv-slot" data-tv="mini" data-symbol="FX_IDC:USDHNL"></div>
             </div>
         </div>
         <div class="rate-box">
             <div class="tradingview-widget-container">
                 <div class="tradingview-widget-container__widget"></div>
-                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-                { "symbol": "FX_IDC:EURHNL", "width": "100%", "height": "100%", "locale": "es", "dateRange": "1D", "colorTheme": "dark", "isTransparent": true, "autosize": true, "largeChartUrl": "" }
-                </script>
+                <div class="tv-slot" data-tv="mini" data-symbol="FX_IDC:EURHNL"></div>
             </div>
         </div>
     </div>
@@ -189,9 +207,7 @@
             <div class="chart-box">
                 <div class="tradingview-widget-container" style="height:100%; width:100%;">
                     <div class="tradingview-widget-container__widget" style="height:100%; width:100%;"></div>
-                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-                    { "symbol": "FX_IDC:USDHNL", "interval": "D", "range": "1M", "theme": "dark", "style": "1", "locale": "es", "width": "100%", "height": "100%", "allow_symbol_change": false, "hide_side_toolbar": true, "hide_top_toolbar": false, "support_host": "https://www.tradingview.com" }
-                    </script>
+                    <div class="tv-slot" data-tv="advanced" data-symbol="FX_IDC:USDHNL"></div>
                 </div>
             </div>
             <div class="chart-caption">Gráfico en vivo de TradingView — actualiza en tiempo real</div>
@@ -201,14 +217,14 @@
             <div class="chart-box">
                 <div class="tradingview-widget-container" style="height:100%; width:100%;">
                     <div class="tradingview-widget-container__widget" style="height:100%; width:100%;"></div>
-                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-                    { "symbol": "FX_IDC:EURHNL", "interval": "D", "range": "1M", "theme": "dark", "style": "1", "locale": "es", "width": "100%", "height": "100%", "allow_symbol_change": false, "hide_side_toolbar": true, "hide_top_toolbar": false, "support_host": "https://www.tradingview.com" }
-                    </script>
+                    <div class="tv-slot" data-tv="advanced" data-symbol="FX_IDC:EURHNL"></div>
                 </div>
             </div>
             <div class="chart-caption">Gráfico en vivo de TradingView — actualiza en tiempo real</div>
         </div>
     </div>
+
+    <div class="affiliate-note">💸 Algunos enlaces pueden ser de afiliado: podemos ganar una comisión sin coste adicional para ti. <a href="afiliados.html">Más info</a></div>
 
     <div class="section-label">FINANZAS & REMESAS</div>
     <div class="links-container">
@@ -273,7 +289,8 @@
         
         <p>© 2026 Money 504 Media.</p>
         <p class="migrant-tag">Proudly made by Migrants ❤️</p>
-        <a href="legal.html" style="color:#444; text-decoration:none;">Privacidad</a>
+        <p class="no-money-note">Money 504 no mueve dinero: es una guía informativa, no un banco ni una empresa de remesas.</p>
+        <div class="footer-legal"><a href="legal.html">Aviso Legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html" onclick="openCookieBanner(); return false;">Cookies</a> · <a href="afiliados.html">Afiliados</a></div>
     </footer>
 
     <script>
@@ -287,6 +304,65 @@
             document.getElementById('time-la').innerText = now.toLocaleTimeString('en-US', { ...opts, timeZone: 'America/Los_Angeles' });
         }
         setInterval(updateClocks, 1000); updateClocks();
+    </script>
+
+    <div id="cookie-banner" role="dialog" aria-label="Aviso de cookies">
+        <div class="cookie-text">🍪 Usamos cookies para mostrar los gráficos en vivo (TradingView). Puedes aceptar o rechazar; rechazar es igual de fácil. <a href="cookies.html">Política de Cookies</a></div>
+        <div class="cookie-buttons">
+            <button type="button" class="cookie-btn accept" onclick="setConsent('accepted')">Aceptar</button>
+            <button type="button" class="cookie-btn reject" onclick="setConsent('rejected')">Rechazar</button>
+            <a class="cookie-btn prefs" href="cookies.html">Preferencias</a>
+        </div>
+    </div>
+
+    <script>
+        /* Consentimiento de cookies (RGPD / ePrivacy): los scripts de TradingView
+           NO se cargan hasta que el usuario acepta las cookies no esenciales. */
+        var TV_SRC = {
+            mini: 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js',
+            advanced: 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js'
+        };
+        function tvConfig(kind, symbol) {
+            if (kind === 'mini') {
+                return { symbol: symbol, width: '100%', height: '100%', locale: 'es', dateRange: '1D', colorTheme: 'dark', isTransparent: true, autosize: true, largeChartUrl: '' };
+            }
+            return { symbol: symbol, interval: 'D', range: '1M', theme: 'dark', style: '1', locale: 'es', width: '100%', height: '100%', allow_symbol_change: false, hide_side_toolbar: true, hide_top_toolbar: false, support_host: 'https://www.tradingview.com' };
+        }
+        function loadTV() {
+            document.querySelectorAll('.tv-slot').forEach(function (slot) {
+                if (slot.dataset.loaded) return;
+                slot.dataset.loaded = '1';
+                slot.innerHTML = '';
+                var s = document.createElement('script');
+                s.type = 'text/javascript'; s.async = true;
+                s.src = TV_SRC[slot.dataset.tv];
+                s.textContent = JSON.stringify(tvConfig(slot.dataset.tv, slot.dataset.symbol));
+                slot.appendChild(s);
+            });
+        }
+        function showTVPlaceholder() {
+            document.querySelectorAll('.tv-slot').forEach(function (slot) {
+                if (slot.dataset.loaded) return;
+                slot.innerHTML = '<div class="tv-disabled">📊 Gráficos desactivados hasta que aceptes las cookies.<br><button type="button" onclick="openCookieBanner()">Cambiar preferencias</button></div>';
+            });
+        }
+        function getConsent() { try { return localStorage.getItem('money504-cookie-consent'); } catch (e) { return null; } }
+        function openCookieBanner() { document.getElementById('cookie-banner').style.display = 'flex'; }
+        function setConsent(v) {
+            try { localStorage.setItem('money504-cookie-consent', v); } catch (e) {}
+            document.getElementById('cookie-banner').style.display = 'none';
+            if (v === 'accepted') { loadTV(); }
+            else if (document.querySelector('.tv-slot[data-loaded]')) { location.reload(); }
+            else { showTVPlaceholder(); }
+        }
+        (function initConsent() {
+            var c = getConsent();
+            if (c === 'accepted') { loadTV(); }
+            else {
+                showTVPlaceholder();
+                if (!c) { openCookieBanner(); }
+            }
+        })();
     </script>
 </body>
 </html>
