@@ -74,6 +74,16 @@
         .rates-container { width: 94%; max-width: 400px; display: flex; flex-direction: column; gap: 10px; margin: 5px 0 20px; }
         .rate-box { height: 90px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); }
 
+        /* --- GRÁFICO EN VIVO (USD y EUR) --- */
+        .chart-grid { width: 94%; max-width: 800px; display: grid; grid-template-columns: 1fr; gap: 10px; margin: 5px 0 20px; }
+        @media (min-width: 700px) { .chart-grid { grid-template-columns: 1fr 1fr; } }
+        .chart-card { background: var(--glass-bg); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; }
+        .chart-title { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 6px; }
+        .chart-title .chart-name { font-size: 0.85rem; font-weight: 700; }
+        .chart-title .chart-live { font-size: 0.5rem; padding: 2px 6px; border-radius: 4px; font-weight: 800; background: var(--neon-green); color: black; }
+        .chart-box { height: 320px; }
+        .chart-caption { font-size: 0.6rem; color: #888; padding: 8px 12px 10px; text-align: center; }
+
         /* SECCIONES Y BOTONES */
         .section-label { font-size: 0.65rem; color: #666; margin-bottom: 5px; width: 94%; max-width: 400px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; border-bottom: 1px solid #222; padding-bottom: 2px; margin-top: 10px;}
 
@@ -164,6 +174,39 @@
                 { "symbol": "FX_IDC:EURHNL", "width": "100%", "height": "100%", "locale": "es", "dateRange": "1D", "colorTheme": "dark", "isTransparent": true, "autosize": true, "largeChartUrl": "" }
                 </script>
             </div>
+        </div>
+    </div>
+
+
+    <div class="section-label" style="max-width: 800px;">GRÁFICO EN VIVO</div>
+    <div style="width: 94%; max-width: 800px; text-align: center; margin-bottom: 8px;">
+        <div style="font-size: 0.95rem; font-weight: 700;">USD y EUR frente al lempira</div>
+        <div style="font-size: 0.65rem; color: #888;">Dólar y euro en un solo vistazo — para decidir cuándo enviar</div>
+    </div>
+    <div class="chart-grid">
+        <div class="chart-card">
+            <div class="chart-title"><span class="chart-name">🇺🇸 USD / HNL — Dólar</span><span class="chart-live">EN VIVO</span></div>
+            <div class="chart-box">
+                <div class="tradingview-widget-container" style="height:100%; width:100%;">
+                    <div class="tradingview-widget-container__widget" style="height:100%; width:100%;"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+                    { "symbol": "FX_IDC:USDHNL", "interval": "D", "range": "1M", "theme": "dark", "style": "1", "locale": "es", "width": "100%", "height": "100%", "allow_symbol_change": false, "hide_side_toolbar": true, "hide_top_toolbar": false, "support_host": "https://www.tradingview.com" }
+                    </script>
+                </div>
+            </div>
+            <div class="chart-caption">Gráfico en vivo de TradingView — actualiza en tiempo real</div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-title"><span class="chart-name">🇪🇺 EUR / HNL — Euro</span><span class="chart-live">EN VIVO</span></div>
+            <div class="chart-box">
+                <div class="tradingview-widget-container" style="height:100%; width:100%;">
+                    <div class="tradingview-widget-container__widget" style="height:100%; width:100%;"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+                    { "symbol": "FX_IDC:EURHNL", "interval": "D", "range": "1M", "theme": "dark", "style": "1", "locale": "es", "width": "100%", "height": "100%", "allow_symbol_change": false, "hide_side_toolbar": true, "hide_top_toolbar": false, "support_host": "https://www.tradingview.com" }
+                    </script>
+                </div>
+            </div>
+            <div class="chart-caption">Gráfico en vivo de TradingView — actualiza en tiempo real</div>
         </div>
     </div>
 
