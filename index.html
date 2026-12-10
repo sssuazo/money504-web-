@@ -84,6 +84,23 @@
         .chart-box { height: 320px; }
         .chart-caption { font-size: 0.6rem; color: #888; padding: 8px 12px 10px; text-align: center; }
 
+        /* --- TASAS DE REMESADORAS --- */
+        .remit-grid { width: 94%; max-width: 800px; display: grid; grid-template-columns: 1fr; gap: 10px; margin: 5px 0 20px; }
+        @media (min-width: 700px) { .remit-grid { grid-template-columns: 1fr 1fr; } }
+        .remit-card { background: var(--glass-bg); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; }
+        .remit-title { padding: 10px 12px 6px; font-size: 0.85rem; font-weight: 700; }
+        .remit-table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+        .remit-table th { text-align: left; color: #888; font-size: 0.6rem; text-transform: uppercase; padding: 6px 8px; border-bottom: 1px solid #222; }
+        .remit-table td { padding: 7px 8px; border-bottom: 1px solid #1a1a1a; color: #eee; }
+        .remit-table tr:last-child td { border-bottom: none; }
+        .remit-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .remit-table th.num { text-align: right; }
+        .remit-best td { background: rgba(10, 255, 10, 0.07); font-weight: 700; }
+        .remit-note { font-size: 0.6rem; color: #888; padding: 8px 12px 10px; }
+        .remit-ref { width: 94%; max-width: 800px; font-size: 0.65rem; color: #aaa; text-align: center; margin-bottom: 8px; }
+        .remit-disclaimer { width: 94%; max-width: 800px; font-size: 0.65rem; color: #888; text-align: center; margin: 0 0 20px; line-height: 1.5; }
+
+
         /* SECCIONES Y BOTONES */
         .section-label { font-size: 0.65rem; color: #666; margin-bottom: 5px; width: 94%; max-width: 400px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; border-bottom: 1px solid #222; padding-bottom: 2px; margin-top: 10px;}
 
@@ -223,6 +240,40 @@
             <div class="chart-caption">Gráfico en vivo de TradingView — actualiza en tiempo real</div>
         </div>
     </div>
+
+
+    <div class="section-label" style="max-width: 800px;">TASAS DE REMESADORAS</div>
+    <div style="width: 94%; max-width: 800px; text-align: center; margin-bottom: 8px;">
+        <div style="font-size: 0.95rem; font-weight: 700;">EE.UU. y España → Honduras — 10 de diciembre de 2026</div>
+    </div>
+    <div class="remit-ref">Tipo medio de mercado el 10-12-2026: 1 USD = 26.9509 HNL &middot; 1 EUR = 29.3064 HNL</div>
+    <div class="remit-grid">
+        <div class="remit-card">
+            <div class="remit-title">🇺🇸 Desde EE.UU. — 500 $</div>
+            <table class="remit-table">
+                <tr><th>Remesadora</th><th class="num">Recibe (HNL)</th><th class="num">Tipo</th><th class="num">Comisión</th></tr>
+                <tr class="remit-best"><td>Xoom</td><td class="num">13,450.30</td><td class="num">26.90</td><td class="num">$0.00</td></tr>
+                <tr><td>TapTap Send</td><td class="num">13,423.67</td><td class="num">26.90</td><td class="num">$0.99</td></tr>
+                <tr><td>Western Union</td><td class="num">13,365.89</td><td class="num">26.89</td><td class="num">$2.99</td></tr>
+                <tr><td>Ria</td><td class="num">13,364.33</td><td class="num">26.89</td><td class="num">$3.00</td></tr>
+                <tr><td>Remitly</td><td class="num">13,361.64</td><td class="num">26.89</td><td class="num">$3.10</td></tr>
+                <tr><td>Wise</td><td class="num">12,797.10</td><td class="num">26.95</td><td class="num">$25.17</td></tr>
+            </table>
+            <div class="remit-note">Importes recibidos en lempiras, con comisión incluida. Fuente: RemitCheap, 10-12-2026.</div>
+        </div>
+        <div class="remit-card">
+            <div class="remit-title">🇪🇸 Desde España — 100 €</div>
+            <table class="remit-table">
+                <tr><th>Oferta</th><th class="num">Recibe (HNL)</th><th class="num">Tipo</th><th class="num">Comisión</th></tr>
+                <tr class="remit-best"><td>Mejor oferta *</td><td class="num">2,972</td><td class="num">29.7187</td><td class="num">Gratis</td></tr>
+                <tr><td>2.ª oferta</td><td class="num">—</td><td class="num">29.6756</td><td class="num">No indicada</td></tr>
+                <tr><td>3.ª oferta</td><td class="num">—</td><td class="num">29.6300</td><td class="num">No indicada</td></tr>
+                <tr><td>Otra oferta</td><td class="num">—</td><td class="num">28.9777</td><td class="num">4.00 €</td></tr>
+            </table>
+            <div class="remit-note">* Primera transferencia. Fuente: Monito, 10-12-2026. Ejemplo aparte, 1,000 € (diciembre 2026): Western Union 28,646 HNL (comisión 2.99 €); Xoom 28,474 HNL (comisión 24.99 €).</div>
+        </div>
+    </div>
+    <p class="remit-disclaimer">Datos de ejemplo verificados el 10-12-2026. Los tipos y comisiones cambian a diario. Confirma la cotización exacta en la web de la remesadora antes de enviar. Money 504 no mueve dinero ni es una remesadora.</p>
 
     <div class="section-label">RECARGAS Y TARJETAS DE REGALO</div>
     <div class="marketplace-grid">
