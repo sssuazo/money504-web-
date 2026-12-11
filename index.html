@@ -73,6 +73,7 @@
         /* WIDGETS */
         .rates-container { width: 94%; max-width: 400px; display: flex; flex-direction: column; gap: 10px; margin: 5px 0 20px; }
         .rate-box { height: 90px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); }
+        .tradingview-widget-container, .tv-slot { height: 100%; width: 100%; }
 
         /* --- GRÁFICO EN VIVO (USD y EUR) --- */
         .chart-grid { width: 94%; max-width: 800px; display: grid; grid-template-columns: 1fr; gap: 10px; margin: 5px 0 20px; }
@@ -197,6 +198,7 @@
         <div class="clock-card"><div class="city-name">🇪🇸 Barcelona</div><div class="time-display" id="time-bcn">--:--</div></div>
     </div>
 
+    <div class="section-label" style="max-width: 400px;">COTIZACIONES EN VIVO</div>
     <div class="rates-container">
         <div class="rate-box">
             <div class="tradingview-widget-container">
@@ -210,34 +212,17 @@
                 <div class="tv-slot" data-tv="mini" data-symbol="FX_IDC:EURHNL"></div>
             </div>
         </div>
-    </div>
-
-
-    <div class="section-label" style="max-width: 800px;">GRÁFICO EN VIVO</div>
-    <div style="width: 94%; max-width: 800px; text-align: center; margin-bottom: 8px;">
-        <div style="font-size: 0.95rem; font-weight: 700;">USD y EUR frente al lempira</div>
-        <div style="font-size: 0.65rem; color: #888;">Dólar y euro en un solo vistazo — para decidir cuándo enviar</div>
-    </div>
-    <div class="chart-grid">
-        <div class="chart-card">
-            <div class="chart-title"><span class="chart-name">🇺🇸 USD / HNL — Dólar</span><span class="chart-live">EN VIVO</span></div>
-            <div class="chart-box">
-                <div class="tradingview-widget-container" style="height:100%; width:100%;">
-                    <div class="tradingview-widget-container__widget" style="height:100%; width:100%;"></div>
-                    <div class="tv-slot" data-tv="advanced" data-symbol="FX_IDC:USDHNL"></div>
-                </div>
+        <div class="rate-box">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+                <div class="tv-slot" data-tv="mini" data-symbol="FX:EURUSD"></div>
             </div>
-            <div class="chart-caption">Gráfico en vivo de TradingView — actualiza en tiempo real</div>
         </div>
-        <div class="chart-card">
-            <div class="chart-title"><span class="chart-name">🇪🇺 EUR / HNL — Euro</span><span class="chart-live">EN VIVO</span></div>
-            <div class="chart-box">
-                <div class="tradingview-widget-container" style="height:100%; width:100%;">
-                    <div class="tradingview-widget-container__widget" style="height:100%; width:100%;"></div>
-                    <div class="tv-slot" data-tv="advanced" data-symbol="FX_IDC:EURHNL"></div>
-                </div>
+        <div class="rate-box">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+                <div class="tv-slot" data-tv="mini" data-symbol="OANDA:XAUUSD"></div>
             </div>
-            <div class="chart-caption">Gráfico en vivo de TradingView — actualiza en tiempo real</div>
         </div>
     </div>
 
@@ -376,8 +361,7 @@
         /* Consentimiento de cookies (RGPD / ePrivacy): los scripts de TradingView
            NO se cargan hasta que el usuario acepta las cookies no esenciales. */
         var TV_SRC = {
-            mini: 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js',
-            advanced: 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js'
+            mini: 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js'
         };
         function tvConfig(kind, symbol) {
             if (kind === 'mini') {
